@@ -1,0 +1,11 @@
+# Local backups may contain Secret manifests, never commit them
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor / OS
+.vscode/
+.DS_Store

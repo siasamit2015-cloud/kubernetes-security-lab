@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phase3-app
+  labels:
+    app: phase3-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: phase3-app
+  template:
+    metadata:
+      labels:
+        app: phase3-app
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: web
+          image: phase3-demo:0.1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: phase3-app
+spec:
+  selector:
+    app: phase3-app
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
