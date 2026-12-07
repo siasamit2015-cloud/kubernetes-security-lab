@@ -1,6 +1,6 @@
 # Kubernetes Security Lab
 <p align="center">
-  <img src="docs/security-architecture.png" alt="Security Architecture" width="550">
+  <img src="Assets/security-architecture.png" alt="Security Architecture" width="550">
 </p>
 A hands-on project focused on building, securing, and verifying a local Kubernetes environment.
 
