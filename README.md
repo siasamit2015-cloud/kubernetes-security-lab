@@ -1,5 +1,7 @@
 # Kubernetes Security Lab
-
+<p align="center">
+  <img src="docs/security-architecture.png" alt="Security Architecture" width="550">
+</p>
 A hands-on project focused on building, securing, and verifying a local Kubernetes environment.
 
 The goal is to understand how security controls can be applied to a cloud-native application, how they affect the system, and how their effectiveness can be verified through practical testing.
